@@ -18,3 +18,10 @@ For reference about commands etc. see below.
 - Tutorials
 	- Simple deployment
 	- Using binary support
+
+# Related projects
+
+Other projects from the same author supporting/extending PyTorch capabilities:
+- [torchlayers](https://github.com/szymonmaszke/torchlayers) - Shape inference (like in Keras) for PyTorch + new SoTA layers!
+- [torchdata](https://github.com/szymonmaszke/torchdata) - Extend PyTorch's Dataset with map, cache, filter etc. (like tensorfow.data)
+- [torchfunc](https://github.com/szymonmaszke/torchfunc) - PyTorch functions & utilities to make your deep learning life easier
