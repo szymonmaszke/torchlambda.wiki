@@ -6,7 +6,7 @@ For reference about commands etc. see below.
 
 # Table Of Contents
 
-- Installation
+- [Installation](https://github.com/szymonmaszke/torchlambda/wiki/Installation)
 - Commands
 	- settings
 	- scheme
