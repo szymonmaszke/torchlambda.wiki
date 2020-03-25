@@ -13,7 +13,7 @@ For reference about commands etc. see below.
 	- deploy
 	- model
 
-- YAML settings file reference
+- [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
 - C++ scheme source code reference
 - Tutorials
 	- Simple deployment
