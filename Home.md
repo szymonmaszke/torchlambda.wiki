@@ -8,10 +8,10 @@ For reference about commands etc. see below.
 
 - [Installation](https://github.com/szymonmaszke/torchlambda/wiki/Installation)
 - [Commands](https://github.com/szymonmaszke/torchlambda/wiki/Commands)
-	- settings
-	- scheme
-	- deploy
-	- model
+	- [settings](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-settings)
+	- [template](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-template)
+	- [build](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-build)
+	- [model](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-model)
 
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
 - C++ scheme source code reference
