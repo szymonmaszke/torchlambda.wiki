@@ -1,6 +1,6 @@
 - [Home](https://github.com/szymonmaszke/torchlambda/wiki)
 - [Installation](https://github.com/szymonmaszke/torchlambda/wiki/Installation)
-- [Commands]()
+- [Commands](https://github.com/szymonmaszke/torchlambda/wiki/Commands)
 	- [settings]()
 	- [scheme]()
 	- [deploy]()
