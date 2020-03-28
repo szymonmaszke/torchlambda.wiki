@@ -7,7 +7,7 @@ For reference about commands etc. see below.
 # Table Of Contents
 
 - [Installation](https://github.com/szymonmaszke/torchlambda/wiki/Installation)
-- Commands
+- [Commands](https://github.com/szymonmaszke/torchlambda/wiki/Commands)
 	- settings
 	- scheme
 	- deploy
