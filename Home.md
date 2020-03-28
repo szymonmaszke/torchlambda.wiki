@@ -11,7 +11,7 @@ For reference about commands etc. see below.
 	- [settings](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-settings)
 	- [template](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-template)
 	- [build](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-build)
-	- [model](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-model)
+	- [layer](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-layer)
 
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
 - C++ scheme source code reference
