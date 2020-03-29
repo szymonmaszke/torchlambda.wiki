@@ -53,7 +53,7 @@ None
 
 ## Optional arguments
 
-- `--destination` - path specifying location of generated file e.g. `torchlambda settings --destination /path/to/file/to/generate/settings.yaml`
+- `--destination` - path specifying location of generated file e.g. `torchlambda settings --destination /path/to/file/to/generate/settings.yaml`. By default they will be placed in your current working directory and named `torchlambda.yaml`.
 
 # torchlambda template
 
@@ -75,7 +75,8 @@ None
 
 ## Optional arguments
 
-- `--destination` - path specifying __folder__ where generated C++ file named `main.cpp` will be located e.g. `torchlambda template --destination /path/to/folder/where/main/will/be/located`
+- `--destination` - path specifying __folder__ where generated C++ file named `main.cpp` will be located e.g. `torchlambda template --destination /path/to/folder/where/main/will/be/located`. By default new folder `torchlambda` will be created in your current working directory (if it doesn't exist) and files written to it (__possibly overwriting existing ones__).
+
 - `--yaml` - path specifying file containing settings from previous step e.g. `torchlambda template --yaml /path/to/settings.yaml`
 
 # torchlambda build
@@ -100,6 +101,23 @@ __(please not you should provide path to folder, not your source! Using this way
 - `szymonmaszke/torchlambda:1.4.0`
 - `szymonmaszke/torchlambda:1.3.1`
 - `szymonmaszke/torchlambda:1.3.0`
+
+Some flags trigger build of the `torchlambda` image. This allows users to create their own deployment and model tailored deployment versions to some extent. For this see _Optional arguments_ below and look for this warning:
+
+
+## Required arguments
+
+- `source` - positional arguments pointing __to folder__ containing C++ source codes to use for deployment (see `torchlambda template` command unless you provide your own).
+Any source code inside this folder will be linked and compiled so you can freely split your code into multiple files, no need for single `main.cpp`. Files having one of `.c`, `.cpp`, `.h` and `.hpp` extensions will be compiled (support for different filetypes can be easily added)
+
+## Optional arguments
+
+- `--destination` - path specifying __zipped filename__ where generated `.zip` package ready for deployment will be located e.g. `torchlambda build source --destination /path/to/folder/where/zip/will/be/located.zip`. __By default it will be placed in current working directory and named `torchlambda.zip`__
+- `--compilation` - compilation arguments used __for your source code__ (if you want different options for `pytorch` or `aws` see `--pytorch` or `--aws` options accordingly). Should be passed as a `string`, e.g. `torchlambda sources --compilation "-Wall -O2". If you want to pass only single flag __add space after value, e.g. `torchlambda sources --compilation "-O3 "`. __By default no flags are passed__
+- `--operations` - path to `operations.yaml` containing operations needed by your model for compilation. This allows for smaller deployment size if model's ops are exported (see [here](https://pytorch.org/mobile/android/#custom-build)). __For now this option doesn't seem to influence final deployment size__ probably due to `--whole-archive` option passed during `libtorch` linking due to [some issues with static version](https://github.com/pytorch/pytorch/issues/21737).
+> :warning: **This flag turns on custom deployment image build!**
+- `--pytorch` - options used for building `pytorch` dependency from source
+> :warning: **This flag turns on custom deployment image build!**
 
 
 
