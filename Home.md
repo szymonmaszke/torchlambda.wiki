@@ -14,7 +14,7 @@ For reference about commands etc. see below.
 	- [layer](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-layer)
 
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
-- [Note about C++ code](https://github.com/szymonmaszke/torchlambda/wiki/C---source-code-reference)
+- [C++ code](https://github.com/szymonmaszke/torchlambda/wiki/CPP---code)
 - Tutorials
 	- Simple deployment
 	- Using binary support
