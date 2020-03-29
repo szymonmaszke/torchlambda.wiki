@@ -6,7 +6,7 @@
 	- [build](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-build)
 	- [layer](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-layer)
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
-- [C++ scheme source code reference](https://github.com/szymonmaszke/torchlambda/wiki/C---source-code-reference)
+- [Note about C++ source code](https://github.com/szymonmaszke/torchlambda/wiki/C---source-code-reference)
 - [Tutorials]()
 	- [Simple deployment]()
 	- [Using Binary supported API]()
