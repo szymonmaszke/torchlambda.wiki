@@ -102,7 +102,9 @@ __(please not you should provide path to folder, not your source! Using this way
 - `szymonmaszke/torchlambda:1.3.1`
 - `szymonmaszke/torchlambda:1.3.0`
 
-Some flags trigger build of the `torchlambda` image. This allows users to create their own deployment and model tailored deployment versions to some extent. For this see _Optional arguments_ below and look for this warning:
+Some flags trigger build of the `torchlambda` image. This allows users to create their own deployment and model tailored deployment versions to some extent. For this see _Optional arguments_ below and look for this warning (any flag with it will trigger customized build):
+
+> :warning: **This flag turns on custom deployment image build!**
 
 
 ## Required arguments
@@ -116,8 +118,39 @@ Any source code inside this folder will be linked and compiled so you can freely
 - `--compilation` - compilation arguments used __for your source code__ (if you want different options for `pytorch` or `aws` see `--pytorch` or `--aws` options accordingly). Should be passed as a `string`, e.g. `torchlambda sources --compilation "-Wall -O2". If you want to pass only single flag __add space after value, e.g. `torchlambda sources --compilation "-O3 "`. __By default no flags are passed__
 - `--operations` - path to `operations.yaml` containing operations needed by your model for compilation. This allows for smaller deployment size if model's ops are exported (see [here](https://pytorch.org/mobile/android/#custom-build)). __For now this option doesn't seem to influence final deployment size__ probably due to `--whole-archive` option passed during `libtorch` linking due to [some issues with static version](https://github.com/pytorch/pytorch/issues/21737).
 > :warning: **This flag turns on custom deployment image build!**
-- `--pytorch` - options used for building `pytorch` dependency from source
+- `--pytorch` - options used to build `pytorch` dependency from source. Will be passed as `cmake` flags to [PyTorch build script](https://github.com/pytorch/pytorch/blob/master/scripts/build_mobile.sh). To see available options check [PyTorch's `CMakeLists.txt`](https://github.com/pytorch/pytorch/blob/master/CMakeLists.txt). Should be passed as variable list of arguments, __without `-D` CMake environment variable prefix__ e.g. `--pytorch USE_MPI=ON -USE_NUMPY=ON`. __Default have those overridable `CMake` flags set (in addition to the ones provided in aforementioned script)__:
+    - -DBUILD_PYTHON=OFF
+    - -DUSE_MPI=OFF
+    - -DUSE_NUMPY=OFF
+    - -DUSE_ROCM=OFF
+    - -DUSE_NCCL=OFF
+    - -DUSE_NUMA=OFF
+    - -DUSE_MKLDNN=OFF
+    - -DUSE_GLOO=OFF
+    - -DUSE_OPENMP=OFF
+
 > :warning: **This flag turns on custom deployment image build!**
+- `--pytorch-version` - GitHub sources of `PyTorch` will be reverted to specify version (either commit or tag, for full list of releases see [here](https://github.com/pytorch/pytorch/releases). For example `--pytorch-version "v1.4.0"` __By default, current PyTorch's master head will be used__.
+> :warning: **This flag turns on custom deployment image build!**
+- `--aws` - options used to build AWS C++ SDK from source. Will be passed as `cmake` flags to `CMake`. To see available options check [here](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/cmake-params.html). Should be passed as variable list of arguments, __without `-D` CMake environment variable prefix__ e.g. `--aws CPP_STANDARD=11 CUSTOM_MEMORY_MANAGEMENT=ON`. __Those flags are used by default__:
+    - -DBUILD_SHARED_LIBS=OFF (cannot be overriden)
+    - -DENABLE_UNITY_BUILD=ON (usually shouldn't be overriden)
+    - -DCUSTOM_MEMORY_MANAGEMENT=OFF
+    - -DCPP_STANDARD=17
+
+> :warning: **This flag turns on custom deployment image build!**
+> :warning: **Please note flag specifying components to build (`-DBUILD_ONLY`) should be passed in `--aws-components`**
+- `--aws-components` - components of AWS C++ SDK to be built. This flag corresponds to `-DBUILD_ONLY` from [docs](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/cmake-params.html#cmake-build-only). Should be specified as variable list of arguments naming the components, e.g. `--aws-components s3 dynamodb`. Additionaly `core` always be built as well. __If users need integration with other services in their C++ source this is the flag to specify. By default only `core` is built.__
+> :warning: **This flag turns on custom deployment image build!**
+- `--image` - name of `Docker` image to use. It follows the following rules:
+	- If name of Docker image exists on `localhost` it will be used for deployment
+	- Otherwise if name adheres to one of prebuilt tags (e.g. `szymonmaszke/torchlambda:latest`) it will be downloaded from `DockerHub` and used
+	- __Otherwise and if__ one of flags rebuilding image is specified new image will be built with the specified name
+	- If flag is unspecified (default case) `szymonmaszke/torchlambda:latest` will be used for deployment
+- `--docker` - Flags passed to `docker` command (including every other `docker` subcommand used during deployment like `docker build` or `docker run`). Should be specified as `string`, if you want to pass a single flag you should add space after string, e.g. `--docker "--debug "` will become `docker --debug run` for run commands of `torchlambda`. __By default no flags are passed__.
+- `--docker-build` - Flags passed __specifically__ to `docker build` command. Should be specified as `string`, if you want to pass a single flag you should add space after string, e.g.`--docker-build "--compress "`, multiple flags can be passed as well like `--docker-build "--compress --no-cache"`. __By default no flags are passed__.
+- `--docker-run` - Flags passed __specifically__ to `docker run` command. Should be specified as `string`, if you want to pass a single flag you should add space after string, e.g.`--docker-run "--name deployment "`, multiple flags can be passed as well like `--docker-run "--name deployment --mount source=myvol2,target=/home/app"`. __By default no flags are passed__.
+
 
 
 
