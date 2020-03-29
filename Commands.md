@@ -90,7 +90,7 @@ For easiest build just run:
 $ torchlambda build /path/to/folder/with/source
 ```
 
-__(please not you should provide path to folder, not your source! Using this way all `.cpp`, `.c`, `.h`, `.hpp` files will be compiled and packed automatically)__
+__(please note you should provide path to folder, not your source! Using this way all `.cpp`, `.c`, `.h`, `.hpp` files will be compiled and packed automatically)__
 
 ## Docker images
 
@@ -150,6 +150,28 @@ Any source code inside this folder will be linked and compiled so you can freely
 - `--docker` - Flags passed to `docker` command (including every other `docker` subcommand used during deployment like `docker build` or `docker run`). Should be specified as `string`, if you want to pass a single flag you should add space after string, e.g. `--docker "--debug "` will become `docker --debug run` for run commands of `torchlambda`. __By default no flags are passed__.
 - `--docker-build` - Flags passed __specifically__ to `docker build` command. Should be specified as `string`, if you want to pass a single flag you should add space after string, e.g.`--docker-build "--compress "`, multiple flags can be passed as well like `--docker-build "--compress --no-cache"`. __By default no flags are passed__.
 - `--docker-run` - Flags passed __specifically__ to `docker run` command. Should be specified as `string`, if you want to pass a single flag you should add space after string, e.g.`--docker-run "--name deployment "`, multiple flags can be passed as well like `--docker-run "--name deployment --mount source=myvol2,target=/home/app"`. __By default no flags are passed__.
+
+# torchlambda layer
+
+This command packs your `torchscript` compiled model as ready to deploy as AWS Lambda layer `.zip` package.
+Basic form of this command is simply:
+
+```shell
+$ torchlambda layer my_model.ptc
+```
+
+`model.zip` will be created in your current working directory using `store` (no compression). This compression method is recommended as it is the fastest to be unpacked on AWS Lambda and no supported by AWS Lambda compression method will make your model much smaller AFAIK. __If you wish to make your model smaller please use [quantization](https://pytorch.org/docs/stable/quantization.html) methods or a-like!__ (please note quantization wasn't tested extensively at this point though it should work).
+
+## Required arguments
+
+- `source` - path pointing to __torchscript compiled PyTorch module__ to be packed.
+
+## Optional arguments
+
+- `--destination` - path specifying location of generated `.zip` file e.g. `torchlambda layer model.ptc --destination /path/to/file/to/generate/model.zip`. By default it will be placed in your current working directory and named `model.zip`.
+- `--directory` - __archive directory__ where model will be saved. Issuing `torchlambda layer model.ptc --directory "my/folder"` will pack `model.ptc` inside "my/folder/model.ptc". __By default there is no folder, e.g. model will be unpacked to `/opt/model.ptc` on AWS Lambda__.
+- `--compression` - compression method to use. One of `["STORED", "DEFLATED", "BZIP2", "LZMA"]` available. See [Python documentation](https://docs.python.org/3/library/zipfile.html#zipfile.ZIP_STORED) for more information. __Default: `"STORED"` (for reasons mentioned above)__.
+- `--compression-level` - level of compression to use, `0` through `9`. See [Python documentation](https://docs.python.org/3/library/zipfile.html#zipfile-objects) for more information. __Default: `None` (default for `--compression`)__
 
 
 
