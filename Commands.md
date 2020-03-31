@@ -96,14 +96,16 @@ __(please note you should provide path to folder, not your source! Using this wa
 
 `torchlambda` provides pre-built, relatively small (`~600Mb`), [Docker images](https://hub.docker.com/r/szymonmaszke/torchlambda) which will be run to produce deployment package (`~20Mb` after packing).
 
- [`szymonmaszke/torchlambda:latest`](https://hub.docker.com/r/szymonmaszke/torchlambda/tags) Docker image with `latest` PyTorch version on master or other specified version, which currently are displayed as following image tags:
+By default following images based on `PyTorch` version are provided on [DockerHub](https://hub.docker.com/r/szymonmaszke/torchlambda/tags):
 
+- `szymonmaszke/torchlambda:latest` (head of current `master` branch)
 - `szymonmaszke/torchlambda:1.4.0`
+
+Above images are built daily so AWS's C++ SDK and AWS C++ Lambda Runtime are always up to date (unless any major breaking change occurs), __their versions are not currently specifiable via script due to frequent releases__ (if this will become frequent request it will be added).
 
 Some flags trigger build of the `torchlambda` image. This allows users to create their own deployment and model tailored deployment versions to some extent. For this see _Optional arguments_ below and look for this warning (any flag with it will trigger customized build):
 
 > :warning: **This flag turns on custom deployment image build!**
-
 
 ## Required arguments
 
