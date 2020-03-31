@@ -99,8 +99,6 @@ __(please note you should provide path to folder, not your source! Using this wa
  [`szymonmaszke/torchlambda:latest`](https://hub.docker.com/r/szymonmaszke/torchlambda/tags) Docker image with `latest` PyTorch version on master or other specified version, which currently are displayed as following image tags:
 
 - `szymonmaszke/torchlambda:1.4.0`
-- `szymonmaszke/torchlambda:1.3.1`
-- `szymonmaszke/torchlambda:1.3.0`
 
 Some flags trigger build of the `torchlambda` image. This allows users to create their own deployment and model tailored deployment versions to some extent. For this see _Optional arguments_ below and look for this warning (any flag with it will trigger customized build):
 
