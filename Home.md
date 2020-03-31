@@ -2,7 +2,7 @@
 
 To test deployment of example PyTorch model onto AWS Lambda please see [Example deploy](https://github.com/szymonmaszke/torchlambda/blob/master/README.md#example-deploy) section in [README.md](https://github.com/szymonmaszke/torchlambda/blob/master/README.md).
 
-For reference about commands etc. see below.
+For reference about specific functionalities see below.
 
 # Table Of Contents
 
