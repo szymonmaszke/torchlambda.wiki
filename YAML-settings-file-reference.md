@@ -209,7 +209,6 @@ Data type to be returned.
 
 __One of those values allowed:__
 
-- `bool`
 - `int`
 - `long`
 - `double`
@@ -319,7 +318,6 @@ Data type to be returned.
 
 __One of those values allowed:__
 
-- `bool`
 - `int`
 - `long`
 - `double`
