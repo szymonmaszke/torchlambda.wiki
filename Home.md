@@ -1,6 +1,7 @@
-## Start
+# Quickstart
 
-To test deployment of example PyTorch model onto AWS Lambda please see [Example deploy](https://github.com/szymonmaszke/torchlambda/blob/master/README.md#example-deploy) section in [README.md](https://github.com/szymonmaszke/torchlambda/blob/master/README.md).
+`torchlambda` allows you to take your PyTorch neural networks to production on AWS Lambda using a few (`4` at most) commands.
+To jump straight into some model deployment please see the following tutorial: [Basic deployment on AWS Lambda]().
 
 For reference about specific functionalities see below.
 
@@ -16,6 +17,7 @@ For reference about specific functionalities see below.
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
 - [C++ code](https://github.com/szymonmaszke/torchlambda/wiki/CPP---code)
 - [Tutorials](https://github.com/szymonmaszke/torchlambda/wiki/Tutorials)
+	- [Basic deployment on AWS Lambda]()
 	- [`base64` image encoding]()
 	- [Testing your function locally]()
 
