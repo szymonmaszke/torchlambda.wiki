@@ -9,6 +9,10 @@ For reference about specific functionalities see below.
 # Table Of Contents
 
 - [Installation](https://github.com/szymonmaszke/torchlambda/wiki/Installation)
+- [Tutorials](https://github.com/szymonmaszke/torchlambda/wiki/Tutorials)
+	- [ResNet18 deployment on AWS Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda)
+	- [`base64` image encoding]()
+	- [Testing your function locally]()
 - [Commands](https://github.com/szymonmaszke/torchlambda/wiki/Commands)
 	- [settings](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-settings)
 	- [template](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-template)
@@ -17,10 +21,6 @@ For reference about specific functionalities see below.
 
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
 - [C++ code](https://github.com/szymonmaszke/torchlambda/wiki/CPP---code)
-- [Tutorials](https://github.com/szymonmaszke/torchlambda/wiki/Tutorials)
-	- [ResNet18 deployment on AWS Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda)
-	- [`base64` image encoding]()
-	- [Testing your function locally]()
 
 # Related projects
 
