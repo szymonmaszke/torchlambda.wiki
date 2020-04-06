@@ -16,8 +16,8 @@ For reference about specific functionalities see below.
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
 - [C++ code](https://github.com/szymonmaszke/torchlambda/wiki/CPP---code)
 - [Tutorials](https://github.com/szymonmaszke/torchlambda/wiki/Tutorials)
-	- Simple deployment
-	- Using binary support
+	- [`base64` image encoding]()
+	- [Testing your function locally]()
 
 # Related projects
 
