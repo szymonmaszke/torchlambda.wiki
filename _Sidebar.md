@@ -8,6 +8,6 @@
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
 - [C++ code](https://github.com/szymonmaszke/torchlambda/wiki/CPP---code)
 - [Tutorials](https://github.com/szymonmaszke/torchlambda/wiki/Tutorials)
-	- [Basic deployment on AWS Lambda]()
+	- [ResNet18 deployment on AWS Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda)
 	- [`base64` image encoding]()
 	- [Testing your function locally]()
