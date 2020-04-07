@@ -48,10 +48,10 @@ _For exact description of each field see below:_
 
 # Table Of Fields
 
-- [grad]()
-- [validate_json]()
-- [model]()
-- [input]()
+- [grad](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#grad)
+- [validate_json](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#validate_json)
+- [model](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#model)
+- [input](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#input)
 	- [name]()
 	- [type]()
 	- [validate]()
@@ -59,10 +59,10 @@ _For exact description of each field see below:_
 	- [validate_shape]()
 	- [cast]()
 	- [divide]()
-- [normalize]()
+- [normalize](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#normalize)
 	- [means]()
 	- [stddevs]()
-- [return]()
+- [return](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#return)
 	- [output]()
 		- [type]()
 		- [name]()
