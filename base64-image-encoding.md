@@ -66,4 +66,4 @@ if __name__ == "__main__":
 
 # 4. Deploying your network
 
-You can either start deployment on AWS Lambda or test it locally. For the first case follow the steps `3` - `6` of [ResNet18-deployment-on-AWS-Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda#3-create-deployment-code) and make a request with created `payload.json`. For the second option check steps [insert here]
+You can either start deployment on AWS Lambda or test it locally. For the first case follow the steps `3` - `6` of [ResNet18-deployment-on-AWS-Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda#3-create-deployment-code) and make a request with created `payload.json`. For the second option check steps [insert here] of [Test Lambda deployment locally](https://github.com/szymonmaszke/torchlambda/wiki/Test-Lambda-deployment-locally).
