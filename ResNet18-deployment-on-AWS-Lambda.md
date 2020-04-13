@@ -101,13 +101,11 @@ return:
     item: true
 ```
 
-- `input` -  tensor of shape `[1, channels, width, height]`, where batch size always equal to `1`
-(static), variable number of channels and variable width and height could be used. Last three
-elements should be passed as `int` fields in JSON request and named accordingly (
-`channels`, `width` and `height`).
-`type` of tensor is specified as `byte` (image with values in range `[0, 255]`).
+- `input` -  tensor of shape `[1, 3, width, height]`, where first two dimensions are `batch` and `channel`
+(always static and equal to `1` and `3` respectively), and variable width and height. Exact `width` and `height` will be passed as `int` fields in JSON request.
+`type` of tensor is specified as `byte` (image with values in range `[0, 255]`, will be casted on AWS Lambda's side to C++'s [`uint8_t`](https://en.cppreference.com/w/cpp/types/integer)).
 Created tensor will be `cast`ed to `float` and `divide`d by `255` to be in `[0,1]` range as `ResNet18` expects.
-- Data will be `normalize`d per channels with ImageNet calculated `means` and standard deviations.
+- Data will be `normalize`d per channels with ImageNet pre-calculated `means` and standard deviations.
 - `return` - return output of the network modified by `argmax`
 operation which creates `result`.
 Our returned `type` will be `int`, and JSON field `name` (__`torchlambda` always returns JSONs__)
