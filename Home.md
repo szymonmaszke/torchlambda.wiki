@@ -3,9 +3,10 @@
 `torchlambda` allows you to take your PyTorch neural networks to production on AWS Lambda using a few (`4` at most) commands.
 
 To jump straight into some model deployment please see the following tutorial: [ResNet18 deployment on AWS Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda). This is the first recommended step for newcomers.
+
 Secondly you may want to check whether your model will work on AWS Lambda. It is a good idea to verify it locally, for that check [Testing your deployment locally](). 
 
-For reference about specific functionalities and use cases see below.
+_For reference about specific functionalities and use cases see below._
 
 # Table Of Contents
 
