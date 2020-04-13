@@ -1,6 +1,3 @@
-
-# Example deploy
-
 Below you can find an introductory tutorial describing deployment of [ResNet18](https://arxiv.org/abs/1512.03385) image classifier using `torchlambda`.
 __This is only an example__, for more sophisticated use cases (e.g. `base64` encoding of image or testing deployment locally)
 see [other tutorials](https://github.com/szymonmaszke/torchlambda/wiki/Tutorials) section.
@@ -8,7 +5,7 @@ see [other tutorials](https://github.com/szymonmaszke/torchlambda/wiki/Tutorials
 ## 1. Create model to deploy
 
 Below is a code (`model.py`) to load `ResNet` from [`torchvision`](https://pytorch.org/docs/stable/torchvision/models.html#classification)
-and compile is to [`torchscript`](https://pytorch.org/tutorials/beginner/Intro_to_TorchScript_tutorial.html):
+and compile it as [`torchscript`](https://pytorch.org/tutorials/beginner/Intro_to_TorchScript_tutorial.html):
 
 ```python
 import torch
@@ -17,8 +14,7 @@ import torchvision
 model = torchvision.models.resnet18()
 
 # Smaller example
-example = torch.randn(1, 3, 64, 64)
-script_model = torch.jit.trace(model, example)
+script_model = torch.jit.script(model)
 
 script_model.save("model.ptc")
 ```
@@ -36,8 +32,8 @@ You should get `model.ptc` in your current working directory.
 `torchlambda` uses C++ to deploy models hence it might be harder for end users
 to provide necessary source code.
 
-To alleviate some of those issues easy to understand `YAML` settings can be used
-to define `outputs` and various elements of neural network and deployment.
+To alleviate some of those issues, easy to understand `YAML` settings can be used
+to define `outputs` and various elements of neural network's deployment.
 
 Please run the following:
 
@@ -95,8 +91,11 @@ In our case we will only define bare minimum:
 input:
   shape: [1, channels, width, height]
   type: byte
-cast: float
-divide: 255
+  cast: float
+  divide: 255
+normalize:
+  means: [0.485, 0.456, 0.406]
+  stddevs: [0.229, 0.224, 0.225]
 return:
   result:
     operations: argmax
@@ -110,8 +109,8 @@ return:
 elements should be passed as `int` fields in JSON request and named accordingly (
 `channels`, `width` and `height`).
 `type` of tensor is specified as `byte` (image with values in range `[0, 255]`).
-- Created tensor will be `cast`ed to `float`
-- And `divide`d by `255` to be in `[0,1]` range as `ResNet18` expects.
+Created tensor will be `cast`ed to `float` and `divide`d by `255` to be in `[0,1]` range as `ResNet18` expects.
+- Data will be `normalize`d per channels with ImageNet calculated `means` and standard deviations.
 - `return` - return output of the network modified by `argmax`
 operation which creates `result`.
 Our returned `type` will be `int`, and JSON field `name` (__`torchlambda` always returns JSONs__)
@@ -247,7 +246,11 @@ int main() {
    *
    */
 
+  /* Turn off gradient */
   torch::NoGradGuard no_grad_guard{};
+  /* No optimization during first pass as it might slow down inference by 30s */
+  torch::jit::setGraphExecutorOptimize(false);
+
   constexpr auto model_path = "/opt/model.ptc";
 
   torch::jit::script::Module module = torch::jit::load(model_path, torch::kCPU);
