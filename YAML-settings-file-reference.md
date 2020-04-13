@@ -49,6 +49,7 @@ _For exact description of each field see below:_
 # Table Of Fields
 
 - [grad](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#grad)
+- [optimize](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#optimize)
 - [validate_json](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#validate_json)
 - [model](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#model)
 - [input](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference#input)
@@ -92,6 +93,24 @@ sent as a response containing string: `Failed to parse request JSON file`.
 __Properties:__
 - type: `bool`
 - default: `true`
+
+# optimize
+
+`torchscript` compiled networks, during initial pass, use graph optimization unless instructed otherwise. This may lead
+to large slowdowns (of `100x` or even more in case of AWS Lambda) and is turned off by default. Specify `True` to optimize initial pass anyway. See [this issue](https://discuss.pytorch.org/t/speed-of-custom-rnn-is-super-slow/63209/12) for discussion.
+
+__Properties:__
+- type: `bool`
+- default: `false`
+
+# validate_json
+
+If `true` check whether JSON passed as request was parsed successfully. If it wasn't, `InvalidJSON` will be
+sent as a response containing string: `Failed to parse request JSON file`.
+
+__Properties:__
+- type: `bool`
+- default: `bool`
 
 # model
 
