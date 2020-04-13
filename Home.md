@@ -3,6 +3,7 @@
 `torchlambda` allows you to take your PyTorch neural networks to production on AWS Lambda using a few (`4` at most) commands.
 
 To jump straight into some model deployment please see the following tutorial: [ResNet18 deployment on AWS Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda).
+If you don't have AWS Lambda account setup yet, check [Testing your deployment locally]() (which I advise to do before going straight into the cloud).
 
 For reference about specific functionalities see below.
 
@@ -12,7 +13,7 @@ For reference about specific functionalities see below.
 - [Tutorials](https://github.com/szymonmaszke/torchlambda/wiki/Tutorials)
 	- [ResNet18 deployment on AWS Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda)
 	- [`base64` image encoding]()
-	- [Testing your function locally]()
+	- [Testing your deployment locally]()
 - [Commands](https://github.com/szymonmaszke/torchlambda/wiki/Commands)
 	- [settings](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-settings)
 	- [template](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-template)
