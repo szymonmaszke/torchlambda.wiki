@@ -13,10 +13,7 @@ import torchvision
 
 model = torchvision.models.resnet18()
 
-# Smaller example
-script_model = torch.jit.script(model)
-
-script_model.save("model.ptc")
+torch.jit.script(model).save("model.ptc")
 ```
 
 Invoke it from CLI:
@@ -89,7 +86,7 @@ In our case we will only define bare minimum:
 ```yaml
 ---
 input:
-  shape: [1, channels, width, height]
+  shape: [1, 3, width, height]
   type: byte
   cast: float
   divide: 255
@@ -393,11 +390,8 @@ via `aws lambda invoke` to test our function.
 
 ```python
 import argparse
-import base64
 import shlex
-import struct
 import subprocess
-import sys
 
 import numpy as np
 
@@ -405,7 +399,6 @@ import numpy as np
 def parse_arguments():
     parser = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("function-name")
-    parser.add_argument("channels", type=int)
     parser.add_argument("width", type=int)
     parser.add_argument("height", type=int)
     parser.add_argument("output", type=int)
@@ -414,23 +407,16 @@ def parse_arguments():
 
 
 def request(args):
-    # Input should always be flattened!
+    # Input should always be flattened array!
     random_image = (
-        np.random.randint(
-            low=0, high=255, size=(1, args.channels, args.width, args.height)
-        )
+        np.random.randint(low=0, high=255, size=(1, 3, args.width, args.height))
         .flatten()
         .tolist()
     )
     command = (
         """aws lambda invoke --function-name {} --payload"""
-        """'{{"data": "{}", "channels": {}, "width": {}, "height": {} }}' {}""".format(
-            args.function_name,
-            args.channels,
-            args.width,
-            args.height,
-            random_image
-            args.output,
+        """'{{"data": "{}", "width": {}, "height": {} }}' {}""".format(
+            args.function_name, random_image, args.width, args.height, args.output,
         )
     )
 
@@ -445,7 +431,7 @@ if __name__ == "__main__":
 Run above script:
 
 ```shell
-$ python request.py demo 3 64 64 output.json
+$ python request.py demo 64 64 output.json
 ```
 
 You should get the following response in `output.json` (your label may vary):
