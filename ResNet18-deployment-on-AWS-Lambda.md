@@ -435,5 +435,5 @@ cat output.txt
   {"label": 40}
 ```
 
-__Congratulations, you have deployed ResNet18 classifier using only AWS Lambda in 7 steps__!
+__Congratulations, you have deployed ResNet18 classifier using only AWS Lambda in a few simple steps__!
 
