@@ -279,39 +279,7 @@ int main() {
 For more info run `torchlambda template --help` or
 [check out documentation](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-template).
 
-## 4. Package your source as .zip
-
-Now we have our model and source code. It's time to deploy it as AWS Lambda
-ready `.zip` package.
-
-Run from command line:
-
-```shell
-$ torchlambda build ./torchlambda --compilation "-Wall -O2"
-```
-
-Above will create `torchlambda.zip` file ready for deploy.
-Notice `--compilation` where you can pass any [C++ compilation flags](https://gcc.gnu.org/onlinedocs/gcc/Option-Summary.html) (here `-O2`
-for increased performance).
-
-There are many more things one could set during this step, check `torchlambda build --help`
-or [documentation](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-build)
-for full list of available options and description.
-
-## 5. Package your model as AWS Lambda Layer
-
-Our source code is roughly `30Mb` in size (AWS Lambda has `250Mb` limit),
-hence we can put our model as additional layer (so AWS S3 won't be involved).
-To create it run:
-
-```shell
-$ torchlambda layer ./model.ptc --destination "model.zip"
-```
-
-You will receive `model.zip` layer in your current working directory (`--destination` is optional).
-See `torchlambda layer --help` or [documentation](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-layer) for more info.
-
-## 6. Create payload
+## 4. Create payload
 
 Requests for AWS Lambda functions created by `torchlambda` should be in JSON format. Copy and run the code below
 to create an example small `payload` in desired format:
@@ -345,6 +313,39 @@ It should create `payload.json` file with randomly generated image in `data` fie
 Keep this file around as it will be needed at the end.
 
 __Notice small image size__. If you wish to send larger images to `AWS Lambda` you should use `base64` encoding described in [`base64` image encoding](https://github.com/szymonmaszke/torchlambda/wiki/base64-image-encoding) tutorial.
+
+
+## 5. Package your source as .zip
+
+Now we have our model and source code. It's time to deploy it as AWS Lambda
+ready `.zip` package.
+
+Run from command line:
+
+```shell
+$ torchlambda build ./torchlambda --compilation "-Wall -O2"
+```
+
+Above will create `torchlambda.zip` file ready for deploy.
+Notice `--compilation` where you can pass any [C++ compilation flags](https://gcc.gnu.org/onlinedocs/gcc/Option-Summary.html) (here `-O2`
+for increased performance).
+
+There are many more things one could set during this step, check `torchlambda build --help`
+or [documentation](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-build)
+for full list of available options and description.
+
+## 6. Package your model as AWS Lambda Layer
+
+Our source code is roughly `30Mb` in size (AWS Lambda has `250Mb` limit),
+hence we can put our model as additional layer (so AWS S3 won't be involved).
+To create it run:
+
+```shell
+$ torchlambda layer ./model.ptc --destination "model.zip"
+```
+
+You will receive `model.zip` layer in your current working directory (`--destination` is optional).
+See `torchlambda layer --help` or [documentation](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-layer) for more info.
 
 
 ## 7. Deploy to AWS Lambda
