@@ -311,13 +311,49 @@ $ torchlambda layer ./model.ptc --destination "model.zip"
 You will receive `model.zip` layer in your current working directory (`--destination` is optional).
 See `torchlambda layer --help` or [documentation](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-layer) for more info.
 
-## 6. Deploy to AWS Lambda
+## 6. Create payload
+
+Requests for AWS Lambda functions created by `torchlambda` should be in JSON format. Copy and run the code below
+to create an example small `payload` in desired format:
+
+```python
+import json
+
+import numpy as np
+
+
+def create_payload():
+    width = 64
+    height = 64
+    data = (
+        np.random.randint(low=0, high=255, size=(1, 3, width, height))
+        .flatten()
+        .tolist()
+    )
+
+    payload = {"width": width, "height": height, "data": data}
+
+    with open("payload.json", "w") as file:
+        json.dump(payload, file)
+
+
+if __name__ == "__main__":
+    create_payload()
+```
+
+It should create `payload.json` file with randomly generated image in `data` field of `width` and `height` equal to `64`.
+Keep this file around as it will be needed at the end.
+
+__Notice small image size__. If you wish to send larger images to `AWS Lambda` you should use `base64` encoding described in [`base64` image encoding](https://github.com/szymonmaszke/torchlambda/wiki/base64-image-encoding) tutorial.
+
+
+## 7. Deploy to AWS Lambda
 
 From now on you could mostly follow tutorial from [AWS Lambda's C++ Runtime](https://github.com/awslabs/aws-lambda-cpp).
 It is assumed you have AWS CLI configured, check [Configuring the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html) otherwise
 (or see [Test Lambda deployment locally](https://github.com/szymonmaszke/torchlambda/wiki/Test-Lambda-deployment-locally) tutorial)
 
-### 6.1 Create trust policy JSON file
+### 7.1 Create trust policy JSON file
 
 First create the following trust policy JSON file:
 
@@ -337,7 +373,7 @@ $ cat trust-policy.json
 }
 ```
 
-### 6.2 Create IAM role trust policy JSON file
+### 7.2 Create IAM role trust policy JSON file
 
 Run from your shell:
 
@@ -347,7 +383,7 @@ $ aws iam create-role --role-name demo --assume-role-policy-document file://trus
 
 Note down the role `Arn` returned to you after running that command, it will be needed during next step.
 
-### 6.3 Create AWS Lambda function
+### 7.3 Create AWS Lambda function
 
 Create deployment function with the script below:
 
@@ -358,7 +394,7 @@ $ aws lambda create-function --function-name demo \
   --handler torchlambda --zip-file fileb://torchlambda.zip
 ```
 
-### 6.4 Create AWS Layer containing model
+### 7.4 Create AWS Layer containing model
 
 We already have our `ResNet18` packed appropriately so run the following to make a layer
 from it:
@@ -381,58 +417,18 @@ $ aws lambda update-function-configuration \
 
 This configures whole deployment, now we our model is ready to get incoming requests.
 
-## 7. Send image as request to Lambda
+## 8. Send payload to Lambda
 
-Following script (save it as `request.py`) will send image-like `tensor` encoded using `base64`
-via `aws lambda invoke` to test our function.
+In this final step you will send `payload.json` (created in step 6) to our AWS Lambda function and check whether we get a
+correct response.
 
-```python
-import argparse
-import shlex
-import subprocess
-
-import numpy as np
-
-
-def parse_arguments():
-    parser = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("function-name")
-    parser.add_argument("width", type=int)
-    parser.add_argument("height", type=int)
-    parser.add_argument("output", type=int)
-
-    return parser.parse_args()
-
-
-def request(args):
-    # Input should always be flattened array!
-    random_image = (
-        np.random.randint(low=0, high=255, size=(1, 3, args.width, args.height))
-        .flatten()
-        .tolist()
-    )
-    command = (
-        """aws lambda invoke --function-name {} --payload"""
-        """'{{"data": "{}", "width": {}, "height": {} }}' {}""".format(
-            args.function_name, random_image, args.width, args.height, args.output,
-        )
-    )
-
-    subprocess.call(shlex.split(command))
-
-
-if __name__ == "__main__":
-    args = parse_arguments()
-    request(args)
-```
-
-Run above script:
+Simply run from CLI:
 
 ```shell
-$ python request.py demo 64 64 output.json
+aws lambda invoke --function-name demo --payload file://payload.json output.json
 ```
 
-You should get the following response in `output.json` (your label may vary):
+You should get the following response in `output.json` (your label may vary as image and neural network weights are random):
 
 ```shell
 cat output.txt
