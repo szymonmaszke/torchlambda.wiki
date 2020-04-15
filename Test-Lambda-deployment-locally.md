@@ -14,7 +14,7 @@ You can follow steps [1](https://github.com/szymonmaszke/torchlambda/wiki/ResNet
 Otherwise, if you wish to test `base64` image encoding check out steps [1](https://github.com/szymonmaszke/torchlambda/wiki/base64-image-encoding#1-neural-network) - [4](https://github.com/szymonmaszke/torchlambda/wiki/base64-image-encoding#3-create-example-payload) of [`base64` image encoding](https://github.com/szymonmaszke/torchlambda/wiki/base64-image-encoding) tutorial and also return here.
 Step [5](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda#5-package-your-source-as-zip) of [ResNet18-deployment-on-AWS-Lambda](https://github.com/szymonmaszke/torchlambda/wiki/ResNet18-deployment-on-AWS-Lambda) is also required so you can build your `code`.
 
-Please notice __you only build C++ code .zip package__ and __you shouldn't .zip package__ your model!
+Please notice __you only build C++ code .zip package__ while your model should be left as is.
 
 ## 2. Testing locally
 
