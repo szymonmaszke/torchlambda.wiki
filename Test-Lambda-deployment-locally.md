@@ -32,7 +32,7 @@ Now, the following command will test your deployment and return the response in 
 docker run --rm -v \
   "$(pwd)"/build_source:/var/task:ro,delegated -v \
   "$(pwd)"/model.ptc:/opt/model.ptc:ro,delegated \
-  -e DOCKER_LAMBDA_USE_STDIN=1 \
+  -i -e DOCKER_LAMBDA_USE_STDIN=1 \
   lambci/lambda:provided \
   torchlambda <payload.json >output.json
 ```
