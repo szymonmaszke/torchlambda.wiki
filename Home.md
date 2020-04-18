@@ -20,7 +20,6 @@ _For reference about specific functionalities and use cases see below._
 	- [template](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-template)
 	- [build](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-build)
 	- [layer](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-layer)
-
 - [YAML settings file reference](https://github.com/szymonmaszke/torchlambda/wiki/YAML-settings-file-reference)
 - [C++ code](https://github.com/szymonmaszke/torchlambda/wiki/CPP---code)
 
