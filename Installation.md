@@ -13,6 +13,7 @@ or other virutal environment of your choice. Following command should be suffici
 __torchlambda provides pre-built deployment images tagged after PyTorch versions and rebuilt daily.__ Following images are currently available:
 
 - `szymonmaszke/torchlambda:latest` (head of current PyTorch master branch)
+- `szymonmaszke/torchlambda:1.5.0`
 - `szymonmaszke/torchlambda:1.4.0`
 
 You can find the tags in [DockerHub](https://hub.docker.com/r/szymonmaszke/torchlambda/tags).
