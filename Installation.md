@@ -14,7 +14,7 @@ __torchlambda provides pre-built deployment images tagged after PyTorch versions
 
 - `szymonmaszke/torchlambda:latest` (head of current PyTorch master branch)
 - `szymonmaszke/torchlambda:1.5.0`
-- `szymonmaszke/torchlambda:1.4.0`
+- `szymonmaszke/torchlambda:1.4.0` (discouraged due to unstable PyTorch C++ frontend)
 
 You can find the tags on [DockerHub](https://hub.docker.com/r/szymonmaszke/torchlambda/tags).
 
