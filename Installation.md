@@ -12,12 +12,16 @@ or other virutal environment of your choice. Following command should be suffici
 
 __torchlambda provides pre-built deployment images tagged after PyTorch versions and rebuilt daily.__ Following images are currently available:
 
-- [`szymonmaszke/torchlambda:latest`](https://hub.docker.com/layers/szymonmaszke/torchlambda/latest/images/sha256-7d493f3b61d37446466e3140ba516bd18179781a05cfe0331bf833f551a37f0e?context=explore) (head of current PyTorch master branch)
-- [`szymonmaszke/torchlambda:1.4.0`](https://hub.docker.com/layers/szymonmaszke/torchlambda/v1.4.0/images/sha256-e92361e5fc1ecc91200d63a1d4d0c88c3f91cd7aff3859689f1542cec4956a43?context=explore)
+- `szymonmaszke/torchlambda:latest` (head of current PyTorch master branch)
+- `szymonmaszke/torchlambda:1.4.0`
 
-For more info refer to [`torchlambda build` documentation](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-build)
-and how to build your own custom images to use for deployment.
+You can find the tags in [DockerHub](https://hub.docker.com/r/szymonmaszke/torchlambda/tags).
 
+__If you want to use specific version pull them before using `torchlambda build`__, for example:
 
+```shell
+docker pull szymonmaszke/torchlambda:v1.5.0
+```
 
-Additionally, project uses [Cerberus](https://docs.python-cerberus.org/en/stable/) for settings validation and [PyYAML](https://pyyaml.org/) for YAML files processing,
+For more information refer to [`torchlambda build` documentation](https://github.com/szymonmaszke/torchlambda/wiki/Commands#torchlambda-build)
+(and to see how to build your own image from scratch).
