@@ -98,8 +98,9 @@ __(please note you should provide path to folder, not your source! Using this wa
 
 By default following images based on `PyTorch` version are provided on [DockerHub](https://hub.docker.com/r/szymonmaszke/torchlambda/tags):
 
-- `szymonmaszke/torchlambda:latest` (head of current `master` branch)
-- `szymonmaszke/torchlambda:1.4.0`
+- `szymonmaszke/torchlambda:latest` (head of current PyTorch master branch)
+- `szymonmaszke/torchlambda:1.5.0`
+- `szymonmaszke/torchlambda:1.4.0` (discouraged due to unstable PyTorch C++ frontend)
 
 Above images are built daily so AWS's C++ SDK and AWS C++ Lambda Runtime are always up to date (unless any major breaking change occurs), __their versions are not currently specifiable via script due to frequent releases__ (if this will become frequent request it will be added).
 
